@@ -12,12 +12,9 @@ jobs:
 
       - name: Unzip source
         run: |
-          if [ ! -f MekiVoice.zip ]; then
-            echo "MekiVoice.zip repo me nahi mila"
-            exit 1
-          fi
-          unzip -q MekiVoice.zip
-          ls
+          ls -la
+          unzip -o -q MekiVoice.zip
+          ls -la MekiVoice
 
       - uses: actions/setup-java@v4
         with:
@@ -26,12 +23,17 @@ jobs:
 
       - uses: android-actions/setup-android@v3
 
-      - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
+      - name: Install Gradle 8.7
+        run: |
+          curl -sSL -o /tmp/gradle.zip https://services.gradle.org/distributions/gradle-8.7-bin.zip
+          unzip -q /tmp/gradle.zip -d /tmp
+          echo "/tmp/gradle-8.7/bin" >> $GITHUB_PATH
+          /tmp/gradle-8.7/bin/gradle -v
 
       - name: Build debug APK
-        run: cd MekiVoice && gradle assembleDebug --no-daemon --stacktrace
+        run: |
+          cd MekiVoice
+          gradle assembleDebug --no-daemon --stacktrace
 
       - uses: actions/upload-artifact@v4
         with:
