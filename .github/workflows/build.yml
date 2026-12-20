@@ -10,9 +10,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Unzip source
+      - name: Unzip source and fix line
         run: |
           unzip -o -q MekiVoice.zip
+          F=MekiVoice/app/src/main/java/com/meki/voice/MekiAccessibilityService.kt
+          sed -i 's/AccessibilityNodeInfo\.ACTION_IME_ENTER)/AccessibilityNodeInfo.AccessibilityAction.ACTION_IME_ENTER.id)/' "$F"
+          grep -n "ACTION_IME_ENTER" "$F"
           ls -la MekiVoice
 
       - uses: actions/setup-java@v4
