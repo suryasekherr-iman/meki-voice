@@ -17,7 +17,7 @@ object Prefs {
     fun setWakeName(c: Context, v: String) {
         sp(c).edit().putString("wake", v.lowercase().trim().ifBlank { "meki" }).apply()
     }
-
+ 
     /** en-IN primary (Latin output), hi-IN / bn-IN switch allowed. */
     fun lang(c: Context): String = sp(c).getString("lang", "en-IN") ?: "en-IN"
 
