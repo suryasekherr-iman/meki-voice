@@ -51,6 +51,14 @@ object Prefs {
         sp(c).edit().putBoolean("running", v).apply()
     }
 
+    /** v2.5 — bolkar sikhaye gaye shortcuts. */
+    fun shortcuts(c: Context): List<Shortcut> =
+        ShortcutStore.decode(sp(c).getString("shortcuts", "") ?: "")
+
+    fun setShortcuts(c: Context, list: List<Shortcut>) {
+        sp(c).edit().putString("shortcuts", ShortcutStore.encode(list)).apply()
+    }
+
     private fun minutes(t: String): Int? {
         val parts = t.split(":")
         if (parts.size != 2) return null
