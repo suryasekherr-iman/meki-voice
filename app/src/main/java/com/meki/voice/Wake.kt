@@ -165,7 +165,8 @@ object Wake {
         }
         return prev[b.length]
     }
-
+    /** Do shabdon ke beech edit distance (shortcut naam match karne ke liye). */
+    fun distance(a: String, b: String): Int = lev(a, b)
     /**
      * Ek shabd keyword se match karta hai? exact -> skeleton -> chhoti edit distance.
      * Edit-distance wala rasta sirf 6+ akshar ke keyword par — warna "ko"~"kol" ya
